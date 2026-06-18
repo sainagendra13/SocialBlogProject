@@ -68,26 +68,3 @@ mysite/
 5. **Run the application:**
    ```bash
    flask run
-   ```
-
----
-
-## 🌐 Deployment on PythonAnywhere
-
-To host this project on PythonAnywhere, follow these steps to manage directory limits:
-
-### 1. Uploading Files via ZIP Archive
-Because the PythonAnywhere web interface only accepts single file uploads, compress your local files:
-- Compress your project folder into a `mysite.zip` file.
-- Go to the **Files** tab on PythonAnywhere and click **Upload a file** to upload `mysite.zip`.
-- Open a **Bash Console** and run:
-  ```bash
-  unzip mysite.zip
-  ```
-
-### 2. Setting Up the Environment File (`.env`)
-- Upload your `.env` file directly into the `/home/YOUR_USERNAME/mysite/` folder.
-- Go to the **Web** tab on PythonAnywhere.
-- Scroll down to the **良好な設定 (Configuration)** / **Code** section.
-- Toggle **"Load environment variables from .env file"** to **Enabled**.
-- Click the green **Reload** button at the top of the Web tab.
