@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+  <head>
+    <title>PuppyBlog</title>
+    <!-- Required meta tags -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+
+  
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap-icons.min.css') }}">
+
+    <style>
+      /* Smooth transitions for navigation links */
+      .nav-link {
+        transition: all 0.2s ease-in-out;
+        border-radius: 8px;
+      }
+      .nav-link:hover {
+        background-color: rgba(255, 255, 255, 0.15);
+        color: #fff !important;
+      }
+      /* Style for active pages */
+      .nav-link.active-page {
+        background-color: #0d6efd;
+        color: #fff !important;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+
+  <body class="bg-light d-flex flex-column min-vh-100">
+    <!-- Navbar Header Layer -->
+    <header class="p-3 bg-dark text-white mb-4 shadow-sm">
+      <div class="container d-flex flex-wrap align-items-center justify-content-between">
+        
+        <!-- Brand / Logo -->
+        <a href="{{url_for('core.index')}}" class="d-flex align-items-center mb-2 mb-lg-0 text-white text-decoration-none h4 fw-bold gap-2">
+          <span>🐾</span> PuppyBlog
+        </a>
+
+        <!-- Navigation Buttons Layout -->
+        <ul class="nav nav-pills align-items-center gap-1">
+          <li>
+            <a href="{{url_for('core.info')}}" class="nav-link text-white-50 px-3 py-2">
+              <i class="bi bi-info-circle me-1"></i>About
+            </a>
+          </li>
+
+          <!-- Links visible ONLY when logged in -->
+          {% if current_user.is_authenticated %}
+          <li>
+            <a href="{{url_for('users.account')}}" class="nav-link text-white-50 px-3 py-2">
+              <i class="bi bi-person-circle me-1"></i>Account
+            </a>
+          </li>
+         
+          <li>
+            <a href="{{url_for('blog_posts.create_post')}}" class="nav-link text-white-50 px-3 py-2">
+              <i class="bi bi-plus-circle me-1"></i>Make a Post
+            </a>
+          </li>
+          
+          <li class="ms-2">
+            <a href="{{url_for('users.logout')}}" class="btn btn-outline-danger btn-sm px-3 py-2 rounded-3 fw-semibold gap-1 d-flex align-items-center">
+              <i class="bi bi-box-arrow-left"></i>Log Out
+            </a>
+          </li>
+
+          <!-- Links visible ONLY when logged out -->
+          {% else %}
+          <li>
+            <a href="{{url_for('users.register')}}" class="nav-link text-white-50 px-3 py-2">
+              Register
+            </a>
+          </li>
+
+          <li class="ms-2">
+            <a href="{{url_for('users.login')}}" class="btn btn-primary btn-sm px-3 py-2 rounded-3 fw-semibold gap-1 d-flex align-items-center">
+              <i class="bi bi-box-arrow-in-right"></i>Login
+            </a>
+          </li>
+          {% endif %}
+        </ul>
+      </div>
+    </header>
+
+    <!-- Flash Message Container Area -->
+    <div class="container mt-2">
+      {% with messages = get_flashed_messages() %}
+          {% if messages %}
+              {% for message in messages %}
+                  <div class="alert alert-warning alert-dismissible fade show border-0 shadow-sm rounded-3 d-flex align-items-center justify-content-between" role="alert">
+                      <div class="d-flex align-items-center gap-2">
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+                        <span>{{ message }}</span>
+                      </div>
+                      <!-- FIXED: Kept your clean Bootstrap 5 close trigger mechanism active -->
+                      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                  </div>
+              {% endfor %}
+          {% endif %}
+      {% endwith %}
+    </div>
+
+    <!-- Core Dynamic Content Page Wrapper Block -->
+    <main class="container flex-grow-1 mb-5">
+      {% block content %}
+      
+      {% endblock %}
+    </main>
+
+    <!-- Clean Footer -->
+    <footer class="footer mt-auto py-3 bg-white border-top text-center text-muted small">
+      <div class="container">
+        <span>© 2026 PuppyBlog. Made for puppy lovers. 🐶</span>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle Scripts -->
+ <script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
+  </body>
+</html>

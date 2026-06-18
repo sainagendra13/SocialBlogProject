@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+  <header class="bg-primary text-white text-center py-5">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Welcome to Puppy Company Blog! 🐶</h1>
+            <p class="lead">The ultimate place to read and share amazing stories about puppies.</p>
+            {% if not current_user.is_authenticated %}
+            <a href="{{url_for('users.register')}}" class="btn btn-light btn-lg mt-3 fw-semibold">Start Writing Today</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container my-5">
+        <div class="row g-4 text-center">
+            
+            <!-- Our Mission -->
+            <section class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm p-3">
+                    <div class="card-body">
+                        <h2 class="h4 card-title text-primary fw-bold">Share Your Story</h2>
+                        <ul class="list-unstyled lh-lg mt-3">
+                            <li><strong>Write blog posts</strong> about your puppy's daily adventures.</li>
+                            <li><strong>Upload photos</strong> to customize your unique author profile.</li>
+                            <li><strong>Express your love</strong> for dogs with a passionate community.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- How It Works -->
+            <section class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm p-3">
+                    <div class="card-body">
+                        <h2 class="h4 card-title text-primary fw-bold">How It Works</h2>
+                        <ul class="list-unstyled lh-lg mt-3">
+                            <li><strong>Create an account</strong> to unlock your personal writing dashboard.</li>
+                            <li><strong>Publish articles</strong> easily with our simple title and text forms.</li>
+                            <li><strong>Manage your posts</strong> with full power to update or delete them.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Why Choose Us -->
+            <section class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm p-3">
+                    <div class="card-body">
+                        <h2 class="h4 card-title text-primary fw-bold">Features You'll Love</h2>
+                        <ul class="list-unstyled lh-lg mt-3">
+                            <li><strong>Custom profiles</strong> that keep track of your personal posts list.</li>
+                            <li><strong>Secure accounts</strong> using the latest password hashing protection.</li>
+                            <li><strong>Clean pagination</strong> to browse articles seamlessly page by page.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+{% endblock %}

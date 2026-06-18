@@ -1,0 +1,81 @@
+{% extends 'base.html'%}
+{% block content %}
+
+<div class="container mt-4">
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        
+        <div class="mb-3">
+            <!-- 1. Render the label directly -->
+            {{ form.email.label(class="form-label") }}
+            
+            <!-- 2. Render the input and inject Bootstrap classes automatically -->
+            {{ form.email(class="form-control", id="emailid", placeholder="abc@mail.com") }}
+            
+            <!-- 3. Show email validation errors -->
+            {% if form.email.errors %}
+                {% for error in form.email.errors %}
+                    <div class="text-danger small">{{ error }}</div>
+                {% endfor %}
+            {% endif %}
+            
+            <small id="emailHelpId" class="form-text text-body-secondary d-block mt-1">
+                We'll never share your email with anyone else.
+            </small>
+        </div>
+
+        <div class="mb-3">
+            <!-- 1. Render the label directly -->
+            {{ form.username.label(class="form-label") }}
+            
+            <!-- 2. Render the input and inject Bootstrap classes automatically -->
+            {{ form.username(class="form-control") }}
+
+            <!-- 3. Show username validation errors -->
+            {% if form.username.errors %}
+                {% for error in form.username.errors %}
+                    <div class="text-danger small">{{ error }}</div>
+                {% endfor %}
+            {% endif %}
+        </div>
+
+        <div class="mb-3">
+            <!-- 1. Render the label directly -->
+            {{ form.password.label(class="form-label") }}
+            
+            <!-- 2. Render the input and inject Bootstrap classes automatically -->
+            {{ form.password(class="form-control") }}
+
+            <!-- 3. Show password validation errors -->
+            {% if form.password.errors %}
+                {% for error in form.password.errors %}
+                    <div class="text-danger small">{{ error }}</div>
+                {% endfor %}
+            {% endif %}
+        </div>
+
+        <div class="mb-3">
+            <!-- 1. Render the label directly -->
+            {{ form.pass_confirm.label(class="form-label") }}
+            
+            <!-- 2. Render the input and inject Bootstrap classes automatically -->
+            {{ form.pass_confirm(class="form-control") }}
+
+            <!-- 3. Show password confirmation validation errors -->
+            {% if form.pass_confirm.errors %}
+                {% for error in form.pass_confirm.errors %}
+                    <div class="text-danger small">{{ error }}</div>
+                {% endfor %}
+            {% endif %}
+        </div>
+
+        <div class="mt-4">
+            <!-- Submit Button (Triggers your Flask register route validation) -->
+            {{ form.submit(class="btn btn-primary me-2") }}
+            
+            <!-- Reset Button (Instantly wipes all inputs clean using HTML type="reset") -->
+           <button type="button" class="btn-secondary btn" onclick="this.closest('form').reset(); Array.from(this.closest('form').elements).forEach(el => { if(el.type === 'text' || el.type === 'password') el.value = ''; })">Reset</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

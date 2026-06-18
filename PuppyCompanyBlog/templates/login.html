@@ -1,0 +1,36 @@
+{% extends 'base.html'%}
+{% block content %}
+
+<div class="container mt-4">
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        
+        <div class="mb-3">
+            <!-- 1. Render the label directly -->
+            {{ form.email.label(class="form-label") }}
+            
+            <!-- 2. Render the input and inject Bootstrap classes automatically -->
+            {{ form.email(class="form-control", id="emailid", placeholder="abc@mail.com") }}
+            
+            <small id="emailHelpId" class="form-text text-body-secondary">
+                We'll never share your email with anyone else.
+            </small>
+        </div>
+        <div class="mb-3">
+    <!-- 1. Render the label directly -->
+    {{ form.password.label(class="form-label") }}
+    
+    <!-- 2. Render the input and inject Bootstrap classes automatically -->
+    {{ form.password(class="form-control") }}
+</div>
+
+
+<div class="mt-4">
+    <!-- Submit Button (Triggers your Flask register route validation) -->
+    {{ form.submit(class="btn btn-primary me-2") }}
+    
+</div>
+</form>
+</div>
+{% endblock %}
+

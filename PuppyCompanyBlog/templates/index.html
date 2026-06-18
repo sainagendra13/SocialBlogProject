@@ -1,0 +1,85 @@
+{% extends 'base.html'%}
+{% block content%}
+<div class="p-5 mb-5 bg-gradient text-white rounded-4 shadow-sm" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);">
+  <div class="container-fluid py-4 text-center">
+    <h1 class="display-4 fw-black text-dark">Puppy Lover Blog 🐾</h1>
+    <p class="fs-5 text-dark mb-0 mt-2">Speak fluently in barks, wags, and daily puppy updates!</p>
+  </div>
+</div>
+
+<div class="container">
+    
+    {% if not blog_posts.items %}
+        <div class="text-center my-5 py-5 text-muted">
+            <h3 class="fw-bold">No puppy tales here yet...</h3>
+            <p>Be the very first to share a story about your furry friend!</p>
+            <a href="{{ url_for('blog_posts.create_post') }}" class="btn btn-primary mt-2">Write a Post</a>
+        </div>
+    {% endif %}
+
+    <div class="row">
+    {% for post in blog_posts.items %}
+        <div class="col-md-4 mb-4">
+            
+            <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden position-relative" 
+                 style="transition: transform 0.2s ease, box-shadow 0.2s ease; cursor: pointer;"
+                 onmouseover="this.style.transform='translateY(-6px)'; this.style.boxShadow='0 10px 20px rgba(0,0,0,0.1)';"
+                 onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 .125rem .25rem rgba(0,0,0,0.075)';">
+              
+             
+              <img src="{{ url_for('static', filename='profile_pics/' + post.author.profile_image) }}" 
+                   class="card-img-top" 
+                   alt="Author Pic" 
+                   style="height: 220px; object-fit: cover;">
+              
+              <div class="card-body p-4">
+                
+                <h5 class="card-title fw-bold text-dark text-truncate mb-2" title="{{post.title}}">{{post.title}}</h5>
+                
+              
+                <p class="text-muted small mb-3">
+                    <i class="bi bi-clock me-1"></i>{{post.date.strftime('%B %d, %Y')}}
+                </p>
+                
+               
+                <p class="card-text text-secondary mb-0">{{post.text[:80]}}...</p>    
+              </div>
+              
+              
+              <div class="card-footer bg-white border-0 px-4 pb-4 pt-0 d-flex justify-content-between align-items-center">
+                <a href="{{url_for('blog_posts.blog_post', blog_post_id=post.id)}}" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-bold">Read Story</a>
+                
+              
+                <a href="{{url_for('users.user_posts', username=post.author.username)}}" class="badge bg-light text-primary text-decoration-none p-2 rounded-pill fw-bold">
+                    @{{post.author.username}}
+                </a >
+              </div>
+            </div>
+        </div>
+    {% endfor %}
+    </div>
+  
+  
+    {% if blog_posts.items %}
+    <nav aria-label="Page navigation" class="mt-5">
+        <ul class="pagination pagination-md justify-content-center">
+            {% for page_num in blog_posts.iter_pages(left_edge=1, right_edge=1, left_current=1, right_current=2) %}
+            {% if page_num %}
+                {% if blog_posts.page == page_num %}
+                <li class="page-item active" aria-current="page">
+                    <span class="page-link fw-bold px-3 border-0">{{ page_num }}</span>
+                </li>
+                {% else %}
+                <li class="page-item">
+                    <a class="page-link text-secondary px-3 border-0" href="{{ url_for('core.index', page=page_num) }}">{{ page_num }}</a>
+                </li>
+                {% endif %}
+            {% else %}
+                <li class="page-item disabled"><span class="page-link border-0">...</span></li>
+            {% endif %}
+            {% endfor %}
+        </ul>
+    </nav>
+    {% endif %}
+</div>
+{% endblock %}
